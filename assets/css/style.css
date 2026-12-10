@@ -24,7 +24,14 @@
   --ink: #171309;
   --ink-2: #4A4230;
   --rule: #C2B496;
-  --rule-2: #D3C5A6;
+  --rule-2: #D3C5A6;          /* used by the municipality map in projects/npac.html */
+  /* The two full-width rules (masthead, footer). Equal to the ink here; in
+     dark mode they step down to the secondary ink, because a light line on a
+     dark ground reads heavier than the same line dark on light. */
+  --rule-strong: #171309;
+  /* Outlines of quiet boxes: 65% secondary ink over the paper. The plain
+     --rule (1.45:1) made them disappear; this is 3.17:1 (design_values_log.txt). */
+  --box-quiet: #807661;
   --accent: #7E2E0B;
   --link-coauthor: #324650;   /* --ink-2 in OKLCH with the hue turned cool; same lightness and chroma */
 
@@ -39,8 +46,12 @@ body.dark-mode {
   --ink-2: #ADA396;
   --rule: #46403A;
   --rule-2: #332F2A;
+  --rule-strong: #ADA396;
+  --box-quiet: #7A7269;       /* 65% --ink-2 over the paper; 3.74:1 */
   --accent: #E08B5C;
-  --link-coauthor: #97A8B0;   /* same derivation from the dark --ink-2; 7.18:1 */
+  /* Same lightness and hue as the light derivation, half its chroma. At full
+     chroma the cool shift read as link blue on the dark ground. 7.16:1. */
+  --link-coauthor: #9EA6AA;
   --photo-filter: grayscale(.5) contrast(.98) brightness(.92);
 }
 
@@ -87,7 +98,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   display: flex; align-items: baseline; justify-content: space-between;
   gap: 2rem; flex-wrap: wrap;
   padding: 2.5rem 0 .7rem;
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 3px solid var(--rule-strong);
 }
 .nav-name {
   font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
@@ -105,7 +116,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   font-family: inherit; font-size: .92rem; font-style: italic; color: var(--ink-2);
 }
 .lang-toggle:hover, .dark-mode-toggle:hover { color: var(--accent); }
-.dark-mode-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; vertical-align: -2px; }
+/* 18px, not 15: at 15 the sun's short rays rendered as dots, so in dark mode
+   the toggle read as a stray asterisk. */
+.dark-mode-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; vertical-align: -3px; }
 .icon-sun { display: none; }
 body.dark-mode .icon-moon { display: none; }
 body.dark-mode .icon-sun { display: inline; }
@@ -127,11 +140,19 @@ body.dark-mode .icon-sun { display: inline; }
   font-size: 1.35rem; font-weight: 400; line-height: 1.35;
   margin: 0 0 1.4rem; max-width: 40ch; color: var(--ink);
 }
-.hero-bio { font-size: .98rem; line-height: 1.66; color: var(--ink-2); margin: 0 0 .9rem; max-width: 60ch; padding-right: 2.5rem; }
+.hero-bio { font-size: 1rem; line-height: 1.66; color: var(--ink-2); margin: 0 0 .9rem; max-width: 60ch; padding-right: 2.5rem; }
 .hero-bio:last-child { margin-bottom: 0; }
-/* Links inside running prose carry the accent, which is what distinguishes
-   them now that nothing is underlined. */
-.hero-bio a, .prose a { color: var(--accent); }
+/* Links inside running prose carry the accent plus a faint accent underline.
+   Colour alone was not enough in light mode, where the brick accent sits
+   close to the brown-grey body text. */
+.hero-bio a, .prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.hero-bio a:hover, .prose a:hover { text-decoration-color: var(--accent); }
 
 /* 2.5rem drops the rail so the top of the portrait lands on the baseline of
    the name rather than on the top of its line box. Measured, not guessed: the
@@ -156,8 +177,8 @@ body.dark-mode .icon-sun { display: inline; }
   border: 1px solid var(--rule);
   margin-bottom: .9rem;
 }
-.rail-cap { font-size: .82rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
-.rail ul { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+.rail-cap { font-size: .8rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.rail ul { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
 .rail li { margin-bottom: .3rem; }
 .rail a { color: var(--ink); text-decoration: none; }
 .rail a:hover { color: var(--accent); }
@@ -170,13 +191,16 @@ body.dark-mode .icon-sun { display: inline; }
 /* No rule under section headings either. The display face at this size,
    plus the space above it, separates sections on its own. One line on the
    page, under the masthead, and that is the lot. */
-/* Headings take the accent, titles keep the ink. Size alone was not enough
-   to separate them: both were cream Caslon and read as the same kind of
-   thing. Colour makes the distinction categorical, and it matches the rule
-   already in force, where the margin column carries the accent. */
+/* Headings take the accent, titles keep the ink, linked titles included
+   (they are marked by an accent underline instead, see .row-title a). When
+   linked titles were accent too, a published paper sitting under
+   "Publications" read as a second line of the heading. Size does part of the
+   work as well: 2rem is about 1.8 times the 1.12rem entry titles, where
+   1.65rem was under 1.5 times, and the thin display strokes hold up better
+   on the dark ground at this size. */
 .section-title {
   font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
-  font-size: 1.65rem; font-weight: 400; letter-spacing: -.015em; line-height: 1.12;
+  font-size: 2rem; font-weight: 400; letter-spacing: -.015em; line-height: 1.12;
   margin: 0 0 1.25rem; padding: 0; border: 0;
   color: var(--accent);
 }
@@ -194,10 +218,11 @@ body.dark-mode .icon-sun { display: inline; }
   margin-bottom: 1.75rem;
 }
 .rows > li:last-child { margin-bottom: 0; }
-/* The margin column carries the accent. Status boxes already did; years do
-   it too, so every list page has the same colour rhythm down its left edge
-   and the accent keeps one job in one place. */
-.row-label { font-size: .88rem; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: .25rem; padding-right: 1.2rem; }
+/* The margin column holds years in the secondary ink, plus a status box
+   where status adds something (published, pre-registered, ongoing). The
+   accent appears there only on the boxes. Top padding is .1rem so a year
+   sits on the baseline of the title beside it; at .25rem it sat 2 to 3px low. */
+.row-label { font-size: .92rem; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: .1rem; padding-right: 1.2rem; }
 /* No vertical rule. With one or two entries per section it read as a stub
    rather than as a column, which is what kept making the page look ruled. */
 .row-content { padding-left: 0; }
@@ -205,29 +230,42 @@ body.dark-mode .icon-sun { display: inline; }
    only thing in the row, so the page turned into a wall of bold. Full ink
    against the secondary tone of everything else does the same job. */
 .row-title { font-size: 1.12rem; font-weight: 400; line-height: 1.3; margin: 0 0 .2rem; }
-/* A linked title takes the accent, so a reader can tell which entries in a
-   list are clickable without any underline being drawn. */
-.row-title a, .row-title a:link, .row-title a:visited { color: var(--accent); }
-.row-meta { font-size: .92rem; color: var(--ink-2); margin: 0 0 .6rem; }
+/* A linked title keeps the ink like every other title and carries a thin
+   accent underline, so a reader can still tell which entries are clickable
+   without the title taking the heading colour. Hover turns the text accent. */
+.row-title a, .row-title a:link, .row-title a:visited {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.row-title a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.row-meta { font-size: .92rem; color: var(--ink-2); margin: 0 0 .6rem; max-width: 64ch; }
 .row-meta:last-child { margin-bottom: 0; }
 .row-meta em { font-style: italic; }
 /* Coauthor names. Distinguished by temperature alone: a cool grey at the
    secondary ink's exact lightness and chroma. A warm tint read as a faded
    accent, a brighter tone made the line stripey, and a saturated blue fought
-   the palette. The hairline underneath sits in the same tone; hover brings
-   in the accent. */
+   the palette. The hairline underneath sits in the rule colour, so a long
+   author list does not turn into a striped line busier than the title above
+   it; hover brings in the accent. */
 .row-meta a {
   color: var(--link-coauthor);
   text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: .5px;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .row-meta a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-/* The granting body sits under the award title. The separation is carried
-   by type, not position: 1.12rem upright ink above 0.8rem italic secondary
-   is a far wider gap than the 1.08 / 0.92 it replaces. */
-.row-meta--inst { font-style: italic; font-size: .8rem; color: var(--ink-2); margin-top: 0; line-height: 1.45; }
+/* A coauthor's name never breaks across lines. Only direct children of the
+   meta line, so a long lab name set in italics can still wrap. */
+.page-research .row-meta > a { white-space: nowrap; }
+/* The granting body sits under the award title, set like every other meta
+   line: upright, secondary ink. Size and colour against the 1.12rem ink
+   title carry the separation; the earlier .8rem italic was the hardest text
+   on the site to read, at 12.8px on a phone. */
+.row-meta--inst { margin-top: 0; }
 .row-body { font-size: .92rem; line-height: 1.6; color: var(--ink-2); margin: 0 0 .6rem; max-width: 64ch; }
 
 /* ---------- status boxes ----------
@@ -236,23 +274,27 @@ body.dark-mode .icon-sun { display: inline; }
    which is where the linear feel comes from. */
 .box {
   display: inline-block;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--ink-2);
   padding: .16rem .45rem;
-  font-size: .78rem;
+  font-size: .8rem;
   line-height: 1.3;
-  color: var(--ink);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 /* Status is distinguished by border treatment, not by hue. Two hues here
    would read as a traffic light: green approving, orange warning, which
-   inverts the real hierarchy, since forthcoming is the strongest status
-   on the page. One accent, three forms.
-     solid accent  = accepted somewhere
+   inverts the real hierarchy, since published is the strongest status
+   on the page. One accent, two forms, and a quiet box for everything else.
+     solid accent  = published
      dashed accent = registered but not yet run
-     solid ink     = out for review */
+     quiet         = formats and working status (Slides, R, Ongoing)
+   Work under review carries no box: its section heading already says so,
+   and a full-ink box on every entry outranked the published paper, glaring
+   cream in dark mode. The plain box is kept in the secondary ink so that, if
+   it is used again, it can never outrank the accent forms. */
 .box--accent { border-color: var(--accent); color: var(--accent); }
 .box--alt { border-style: dashed; border-color: var(--accent); color: var(--accent); }
-.box--quiet { border-color: var(--rule); color: var(--ink-2); }
+.box--quiet { border-color: var(--box-quiet); color: var(--ink-2); }
 .row-label .box { margin-bottom: .35rem; }
 .row-label .box + .box { margin-top: .1rem; }
 
@@ -263,10 +305,12 @@ body.dark-mode .icon-sun { display: inline; }
 .pub-header { display: flex; align-items: flex-start; gap: 1rem; cursor: pointer; }
 .pub-header > div { flex: 1; }
 
+/* The only control for opening an abstract, so it is outlined in the
+   secondary ink (7:1), not the rule colour (under 2:1), and a little larger. */
 .pub-toggle {
   flex: 0 0 auto;
-  width: 22px; height: 22px; padding: 0; margin-top: .15rem;
-  border: 1px solid var(--rule); background: none; cursor: pointer;
+  width: 24px; height: 24px; padding: 0; margin-top: .1rem;
+  border: 1px solid var(--ink-2); background: none; cursor: pointer;
   font-family: inherit; font-size: .95rem; line-height: 1; color: var(--ink-2);
 }
 .pub-toggle::after { content: "+"; }
@@ -286,9 +330,9 @@ body.dark-mode .icon-sun { display: inline; }
 }
 
 .expand-all {
-  background: none; border: 1px solid var(--rule); cursor: pointer;
-  font-family: inherit; font-size: .82rem; color: var(--ink-2);
-  padding: .18rem .5rem;
+  background: none; border: 1px solid var(--ink-2); cursor: pointer;
+  font-family: inherit; font-size: .8rem; color: var(--ink-2);
+  padding: .25rem .55rem;
 }
 .expand-all:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -299,22 +343,24 @@ body.dark-mode .icon-sun { display: inline; }
 }
 .section-head .section-title { margin: 0; padding: 0; border: 0; line-height: 1.15; }
 
-.row-links { font-size: .9rem; margin: 0; }
+.row-links { font-size: .92rem; margin: 0; }
 .row-links a { color: var(--accent); }
-.row-links i { color: var(--rule); margin: 0 .45rem; font-style: normal; }
+.row-links i { color: var(--ink-2); margin: 0 .45rem; font-style: normal; }
 
-/* ---------- interests: a line of terms, not tags ---------- */
+/* ---------- interests: a line of terms, not tags ----------
+   The dot hangs on the end of the term before it, joined by a no-break
+   space, so a wrapped line never starts with a dot. Each term stays whole. */
 .interests { list-style: none; margin: 0; padding: 0; font-size: 1rem; color: var(--ink-2); }
-.interests li { display: inline; }
-.interests li + li::before { content: " · "; color: var(--rule); }
+.interests li { display: inline; white-space: nowrap; }
+.interests li:not(:last-child)::after { content: "\00a0\00b7"; color: var(--ink-2); }
 
 /* ---------- footer ---------- */
 .footer { max-width: var(--measure); margin: 0 auto; padding: 0 2rem 3rem; }
 .footer-inner {
   display: flex; justify-content: space-between; align-items: baseline;
   gap: 1.5rem; flex-wrap: wrap;
-  padding-top: 1rem; border-top: 2px solid var(--ink);
-  font-size: .84rem; color: var(--ink-2);
+  padding-top: 1rem; border-top: 2px solid var(--rule-strong);
+  font-size: .8rem; color: var(--ink-2);
 }
 .footer-links { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
 .footer-links a { color: var(--ink-2); text-decoration: none; }
@@ -332,11 +378,22 @@ body.lang-es .en-block { display: none !important; }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .nav { padding: 0 1.25rem; }
-  .nav-inner { padding: 1.75rem 0 .6rem; }
   .container { padding: 2.25rem 1.25rem 3rem; }
   .footer { padding: 0 1.25rem 2.5rem; }
 
-  .nav-links { gap: 1rem; font-size: .88rem; flex-wrap: wrap; }
+  /* Masthead in two rows instead of three: the name with the language and
+     theme toggles pinned to its right, then the page links. display:
+     contents lifts the list items into the masthead's own flex row so the
+     toggles (the last two items on every page) can be ordered beside the
+     name; the empty ::after forces the line break before the links. */
+  .nav-inner { padding: 1rem 0 .6rem; column-gap: .8rem; row-gap: .45rem; align-items: baseline; justify-content: flex-start; }
+  .nav-links { display: contents; font-size: .86rem; }
+  .nav-name { order: 0; margin-right: auto; }
+  .nav-links li { order: 3; }
+  .nav-links li:nth-last-child(-n+2) { order: 1; }
+  .nav-inner::after { content: ""; flex-basis: 100%; order: 2; }
+  /* Thumb-sized targets without moving the glyphs: padding out, margin back. */
+  .lang-toggle, .dark-mode-toggle { padding: .6rem; margin: -.6rem; }
 
   /* The rail is the last thing in the hero's markup, so on a phone the
      portrait landed 1.48 screens down, under all three bio paragraphs and
@@ -364,14 +421,19 @@ body.lang-es .en-block { display: none !important; }
   }
   .rail img { grid-column: 1; grid-row: 1 / span 2; width: 130px; margin: 0; }
   .rail-cap { grid-column: 2; grid-row: 1; border-bottom: 0; padding-bottom: 0; margin: 0; }
-  .rail ul { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+  .rail ul { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
   .rail li { margin-bottom: 0; }
+  /* Nothing a reader needs falls under 14px on a phone. */
+  .rail-cap, .footer-inner { font-size: .875rem; }
 
   .hero-name { font-size: 2.1rem; }
+  /* Under the 2.1rem name, the desktop 2rem headings would nearly match it. */
+  .section-title { font-size: 1.7rem; }
   .hero-standfirst { font-size: 1.15rem; max-width: none; }
 
   .rows > li { grid-template-columns: 1fr; }
   .row-label { padding: 0 0 .4rem; font-style: italic; }
+  .row-label:empty { display: none; }   /* under-review rows carry no label */
   .row-label .box { font-style: normal; }   /* a boxed label is never italic */
 
   .row-content { border-left: 0; padding-left: 0; }
@@ -382,7 +444,8 @@ body.lang-es .en-block { display: none !important; }
   .row-content, .row-title, .row-body, .row-meta, .hero-bio { min-width: 0; overflow-wrap: break-word; }
   .pub-header { gap: .6rem; }
   .section-head { gap: .6rem; }
-  .expand-all { font-size: .78rem; }
+  .expand-all { font-size: .875rem; padding: .45rem .7rem; }
+  .pub-toggle { width: 32px; height: 32px; margin-top: 0; }
 
   .block-fill { height: 150px; }
   .footer-inner { flex-direction: column; gap: .6rem; }

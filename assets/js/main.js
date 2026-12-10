@@ -54,17 +54,26 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+// Abstract toggles announce their state to screen readers: closed on load.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.pub-toggle').forEach(function (t) {
+    t.setAttribute('aria-expanded', 'false');
+  });
+});
+
 // Expandable publication cards
 function togglePub(header) {
   var details = header.parentElement.querySelector('.pub-details');
   var btn = header.querySelector('.pub-toggle');
   if (details) {
-    details.classList.toggle('open');
-    btn.classList.toggle('open');
+    var open = details.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 }
 
-// Expand/Collapse all abstracts
+// Expand/Collapse all abstracts. The label follows the state, in both
+// languages, so the button never offers to expand what is already open.
 function toggleAllPubs(btn) {
   var details = document.querySelectorAll('.pub-details');
   var toggles = document.querySelectorAll('.pub-toggle');
@@ -76,7 +85,12 @@ function toggleAllPubs(btn) {
 
   toggles.forEach(function (t) {
     t.classList[expanding ? 'add' : 'remove']('open');
+    t.setAttribute('aria-expanded', expanding ? 'true' : 'false');
   });
 
   btn.setAttribute('data-state', expanding ? 'expanded' : 'collapsed');
+  var en = btn.querySelector('.en');
+  var es = btn.querySelector('.es');
+  if (en) en.textContent = expanding ? 'Hide all abstracts' : 'Expand all abstracts';
+  if (es) es.textContent = expanding ? 'Ocultar todos los resúmenes' : 'Expandir todos los resúmenes';
 }

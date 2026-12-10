@@ -1,38 +1,53 @@
 /* Banner for ccaveros.github.io, added 6 Nov 2026.
    Sits as the first child of .container so it inherits the measure and the
    side padding instead of restating them, and lines up with the nav rule and
-   the text column. Colours come from style.css tokens, so it follows the
-   existing light and dark themes with no extra rules. */
+   the text column. Colours come from style.css tokens; the one theme rule
+   here dims the photograph in dark mode, as style.css already does for the
+   portrait, so the banner is not the brightest block on a dark page.
+
+   Revised 10 Dec 2026: the image is now banner_para_la_guerra_nada_mural.jpg,
+   cropped at the right end of the painted wall (1930 x 600, about 3.2:1), so
+   the yellow building and the parked pickup are gone and the frame is all
+   mural. The band is lower on desktop, so the name and the affiliation fit
+   on the first screen of a laptop. */
 
 .site-banner {
-  margin: 0 0 2.75rem;
+  margin: 0 0 2rem;
 }
 
 .site-banner img {
   display: block;
   width: 100%;
-  /* Shallow on purpose: a 2:1 block would swallow a page that is mostly
-     text. Caps at 230px so it reads as a band, not a hero. */
-  height: clamp(120px, 20vw, 230px);
+  /* Shallow on purpose: a band, not a hero. The crop is about 3.2:1, so at
+     this height object-fit trims sky and pavement, never the lettering. */
+  height: clamp(110px, 15vw, 190px);
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 55%;
   border: 1px solid var(--rule);
 }
 
+body.dark-mode .site-banner img { filter: brightness(.9); }
+
+/* The name follows the banner closely; the full hero margin is for pages
+   that open with the hero. */
+.site-banner + .hero { margin-top: 1rem; }
+
 .site-banner figcaption {
   margin-top: .55rem;
-  font-size: .78rem;
+  font-size: .8rem;
   line-height: 1.5;
   color: var(--ink-2);
 }
 
-/* On a phone the band is narrower than 4:1, so object-fit crops it
-   horizontally, and centred cropping cuts off "PARA" and leaves the wall
-   reading "...la guerra, nada" - the opposite of the point. Anchor left so
-   the whole phrase survives and the parked cars on the right go instead. */
+/* On a phone a fixed 10:3 box shows almost the whole cropped mural, so
+   "Para la guerra, nada" survives at 360 to 390px with room after NADA.
+   The earlier 30vw height cropped the full-width image down to its left
+   three quarters, leaving NADA touching the edge. */
 @media (max-width: 700px) {
   .site-banner img {
-    height: clamp(110px, 30vw, 170px);
-    object-position: left center;
+    height: auto;
+    aspect-ratio: 10 / 3;
+    object-position: center 55%;
   }
+  .site-banner figcaption { font-size: .875rem; }
 }
