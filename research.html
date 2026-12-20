@@ -157,12 +157,14 @@
     body.page-research .paper-fig { margin: 0; max-width: 64ch; }
     body.page-research .paper-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
     body.page-research .paper-fig figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .45rem; }
-    body.page-research .paper-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.8rem; align-items: start; margin-top: .4rem; }
+    body.page-research .paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.8rem; align-items: start; margin-top: .4rem; }
     body.page-research .paper-abs { border: 1px solid var(--rule); padding: .5rem .8rem; margin: 0 0 1rem; }
     body.page-research .paper-abs summary { cursor: pointer; font-size: .9rem; }
     body.page-research .paper-abs[open] summary { margin-bottom: .5rem; }
     body.page-research .paper-abs .row-body { margin: 0; }
-    body.page-research .paper-fig { max-width: none; border: 1px solid var(--rule); padding: .6rem; }
+    body.page-research .paper-fig { max-width: none; border: 1px solid var(--rule); padding: .35rem; }
+    body.page-research .paper-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.1rem; padding: 0; }
+    body.page-research .paper-chips li { font-size: .8rem; padding: .15rem .55rem; border: 1px solid var(--rule); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--ink-2); }
     @media (max-width: 760px) { body.page-research .paper-grid { grid-template-columns: 1fr; } }
     body.page-research .paper-list { list-style: none; margin: 0; padding: 0; }
     body.page-research .paper-list > li { border-top: 1px solid var(--rule); padding: 1.1rem 0; }
@@ -224,6 +226,7 @@
               <p class="row-body">The international human rights regime is neither universally cohesive nor universally fragmented, yet existing scholarship treats it as one or the other. This article addresses that gap by analyzing state sponsorship of resolutions proposed at the United Nations Human Rights Council (2006-2024). We develop a network-based measurement approach that enables systematic, within-issue comparison of fragmentation across the regime's diverse topic areas. Through network analysis of expert- and BERT-coded resolutions, we find that fragmentation is issue-dependent, with topics like Israel-Palestine exhibiting higher levels of division, while other topics, such as physical integrity, show more consistent collaboration among states. These findings challenge the assumption of a monolithic human rights regime, highlight the analytical value of combining domain knowledge with unsupervised text analysis, and clarify the specific issue domains where coalition-building in multilateral human rights governance is most constrained.</p>
             </details>
             <p class="paper-kw"><b><span class="en">Keywords</span><span class="es">Palabras clave</span></b>human rights &middot; UN Human Rights Council &middot; fragmentation &middot; sponsorship networks</p>
+            <ul class="paper-chips"><li><span class="en">Human rights</span><span class="es">Derechos humanos</span></li><li><span class="en">International organizations</span><span class="es">Organizaciones internacionales</span></li><li><span class="en">Network analysis</span><span class="es">Análisis de redes</span></li><li><span class="en">Text as data</span><span class="es">Texto como datos</span></li></ul>
             <a class="paper-btn" href="https://doi.org/10.1017/nws.2026.10041" target="_blank" rel="noopener"><span class="en">Journal article / DOI</span><span class="es">Artículo / DOI</span> &#8599;</a>
           </div>
           <figure class="paper-fig">
