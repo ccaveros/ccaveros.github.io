@@ -172,12 +172,18 @@
       body.page-research .paper-list .paper-abs { box-sizing: border-box; width: calc((100% - 1.8rem) / 2.4); }
       body.page-research .paper-list .paper-abs[open] { width: 38rem; max-width: 100%; }
     }
+    body.page-research .paper-card .paper-grid { margin-top: 1rem; }
+    body.page-research .paper-list .paper-abs { margin: .7rem 0 .3rem; }
     body.page-research .paper-grid[hidden] { display: none; }
     body.page-research #networks-behind-peace { padding-bottom: .3rem; }
     body.page-research #networks-behind-peace .paper-tag { margin-bottom: .6rem; }
     body.page-research #local-authority-preferences { border-top: 0; border-left: 1px solid var(--rule); margin-left: 1.8rem; padding: .3rem 0 .3rem 1.2rem; }
     body.page-research #local-authority-preferences .row-title { font-size: 1.02rem; }
     body.page-research #local-authority-preferences .paper-tag { margin-bottom: 0; }
+    @media (min-width: 761px) {
+      body.page-research #networks-behind-peace { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+      body.page-research #networks-behind-peace .paper-tag { flex: none; }
+    }
     @media (max-width: 760px) { body.page-research .paper-grid { grid-template-columns: 1fr; } }
     body.page-research .paper-list { list-style: none; margin: 0; padding: 0; }
     body.page-research .paper-list > li { border-top: 1px solid var(--rule); padding: 1.1rem 0; }
@@ -226,7 +232,7 @@
       <div class="section-head">
         <div>
           <p class="eyebrow"><span class="en">Peer-reviewed</span><span class="es">Con revisión de pares</span></p>
-          <h2 class="section-title"><span class="en">Published papers</span><span class="es">Artículos publicados</span></h2>
+          <h2 class="section-title"><span class="en">Publications</span><span class="es">Publicaciones</span></h2>
         </div>
         <button class="expand-all" onclick="togglePublished(this)" aria-expanded="true"><span class="en">Hide details</span><span class="es">Ocultar detalles</span></button>
       </div>
@@ -234,7 +240,6 @@
       <article class="paper-card" id="hrc-fragmentation">
         <p class="row-title">Human Rights Consolidation or Fragmentation? A Network Analysis of Resolution Sponsorship in the UN Human Rights Council</p>
         <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://jaredfedgerton.net/">Jared F. Edgerton</a> <span class="en">and</span><span class="es">y</span> <a href="http://ginopauselli.com/">Gino Pauselli</a> &middot; <em>Network Science</em> 14: e24 (2026)</p>
-        <p class="paper-tag"><span class="box box--accent"><span class="en">Published</span><span class="es">Publicado</span></span></p>
 
         <div class="paper-grid">
           <div class="paper-text">
@@ -268,7 +273,6 @@
           <div class="row-content">
             <p class="row-title">How USAID's Withdrawal Fragmented Global Aid Networks in Conflict-Affected Countries</p>
             <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://madelinefleishman.com/">Madeline Fleishman</a>, <a href="https://s7minhas.com/about/">Shahryar Minhas</a>, <a href="https://abruens.com/">Alex Bruens</a>, <a href="https://lulachen.github.io/">Nuole Chen</a>, <a href="https://jaredfedgerton.net/">Jared F. Edgerton</a>, <a href="https://www.jessicamaves.com/">Jessica Maves Braithwaite</a><span class="en">, and</span><span class="es"> y</span> <a href="https://www.susannacampbell.com/">Susanna P. Campbell</a></p>
-            <p class="paper-tag"><span class="box box--quiet"><span class="en">Under review</span><span class="es">En revisión</span></span></p>
             <details class="paper-abs">
               <summary><span class="en">Abstract</span><span class="es">Resumen</span></summary>
               <p class="row-body">In 2025, the United States Agency for International Development (USAID) cut over 85% of its aid. Not only is this withdrawal likely to cause millions of deaths, it is also fragmenting the global aid ecosystem. Using original data on aid networks in 20 conflict-affected countries, combined with simulations of network disruption and a decomposition analysis, we demonstrate that USAID's withdrawal leads to network fragmentation at more than twice the rate of any comparable donor. This outsized effect stems from the high dependency of aid actors on USAID, across sectors and organizational types. Given the importance of cross-network coordination, USAID's withdrawal is likely to reduce the ability of the global aid network to sustain peace and development in the most fragile contexts.</p>
@@ -280,7 +284,6 @@
           <div class="row-content">
             <p class="row-title">Memory Matters: Rethinking Structural Breaks in Conflict Time Series</p>
             <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://mdalton21.github.io/">Maya A. Dalton</a></p>
-            <p class="paper-tag"><span class="box box--quiet"><span class="en">Under review</span><span class="es">En revisión</span></span></p>
             <details class="paper-abs">
               <summary><span class="en">Abstract</span><span class="es">Resumen</span></summary>
               <p class="row-body">How do structural breaks in conflict time series arise? Standard practice treats breaks such as coups, uprisings, and crackdowns as exogenous shocks to control away. We argue this assumption fails for the breaks that matter most. We develop a framework distinguishing three mechanisms: exogenous breaks, where timing is independent of conflict history; threshold switches, which are reversible regime activations; and escalation breaks, which are permanent structural transformations triggered by the accumulation of past violence. Simulation shows that standard estimators tend to misdate escalation breaks and misestimate post-break persistence when the true process is accumulation-driven. Applied to Egypt (1997-2025), major violence shifts coincide with periods when accumulated instability made violent ruptures probable, not with identifiable external interventions. The framework applies wherever path-dependent accumulation governs structural transformation, including democratic backsliding, polarization, institutional erosion, and rivalry escalation, and provides researchers a principled diagnostic for selecting among them.</p>
@@ -292,7 +295,6 @@
           <div class="row-content">
             <p class="row-title">The Demand for Rebel Rule</p>
             <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://www.cyanneloyle.com/">Cyanne E. Loyle</a></p>
-            <p class="paper-tag"><span class="box box--quiet"><span class="en">Under review</span><span class="es">En revisión</span></span></p>
             <details class="paper-abs">
               <summary><span class="en">Abstract</span><span class="es">Resumen</span></summary>
               <p class="row-body">Given the demands of warfighting, why do rebel groups choose to expend limited resources on governing the civilian population? Early research focused on the structural characteristics and ideological motivations of rebel groups, while more recent studies highlight the role of civilians in conditioning rebel behavior. We argue that civilian discontent with state institutions creates demand for rebel alternatives. Using subnational survey data from Mali, Burkina Faso, and Niger, we test whether perceived judicial corruption and mistrust in state courts predict the establishment of rebel Sharia courts by JNIM. We find strong support for demand-side explanations: areas with higher perceived judicial corruption and lower trust in state courts are significantly more likely to experience rebel court establishment. Critically, civilian affinity with rebel groups does not independently predict rebel governance, suggesting that rebels do not simply establish courts where resistance is minimal but instead respond to specific institutional grievances. This paper contributes to the growing research on political order during conflict by providing the first systematic empirical evidence of the importance of civilian demands and failure of state institutions in driving rebel governance behavior.</p>
@@ -303,7 +305,6 @@
         <li id="civil-society-peacebuilding">
           <div class="row-content">
             <p class="row-title">Civil Society and the Local Dynamics of Peacebuilding</p>
-            <p class="paper-tag"><span class="box box--quiet"><span class="en">Under review</span><span class="es">En revisión</span></span></p>
             <details class="paper-abs">
               <summary><span class="en">Abstract</span><span class="es">Resumen</span></summary>
               <p class="row-body">How do local civil society organizations shape the management of land disputes in conflict-affected settings? While scholars emphasize the importance of CSOs in peacebuilding, systematic evidence on their relationship to local dispute outcomes, a key but understudied dimension of peace, remains limited. This article examines how CSO participation relates to whether land disputes are resolved. Using panel data from 241 rural communities in Colombia (2010 to 2016), I find that greater participation in local CSOs is associated with higher rates of dispute resolution. This relationship is consistent with two functions, information bridging to state institutions and direct community-based dispute resolution. Importantly, these patterns do not extend to courts or self-resolution. Overall, the findings suggest that CSO participation strengthens communities' capacity to resolve disputes. This everyday capacity to manage disputes without violence is itself a foundation of lasting peace, one that broad civic participation helps sustain.</p>
@@ -315,7 +316,6 @@
           <div class="row-content">
             <p class="row-title">Elections under Contested Authority: Sustained Violence and Political Change in Colombia</p>
             <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://www.giancarlovisconti.com/">Giancarlo Visconti</a></p>
-            <p class="paper-tag"><span class="box box--quiet"><span class="en">Under review</span><span class="es">En revisión</span></span></p>
             <details class="paper-abs">
               <summary><span class="en">Abstract</span><span class="es">Resumen</span></summary>
               <p class="row-body">How does prolonged exposure to violent armed groups shape electoral processes in democracies? Armed conflicts from the Philippines to Turkey create contexts where state authority is contested, yet the electoral consequences of sustained coexistence with armed actors remain understudied. We estimate how the violent presence of armed groups during Colombia's civil war shaped electoral participation from 1988-2019. Leveraging administrative electoral data and a dynamic difference-in-differences design, we find that armed group presence increases electoral participation progressively over fifteen years, with increases concentrated among alternatives to the governing party. This shift away from continuity holds even where officeholders lack authority over security forces, consistent with cumulative punishment. These patterns persist despite significant conflict-induced displacement and show no systematic association with electoral fraud, party withdrawal, or ideological alignment with armed actors. Our findings reveal how citizens adapt electoral institutions to express dissatisfaction within compromised contexts: using constrained channels strategically.</p>
