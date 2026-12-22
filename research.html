@@ -158,9 +158,26 @@
     body.page-research .paper-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
     body.page-research .paper-fig figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .45rem; }
     body.page-research .paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.8rem; align-items: start; margin-top: .4rem; }
-    body.page-research .paper-abs { border: 1px solid var(--rule); padding: .5rem .8rem; margin: 0 0 1rem; }
-    body.page-research .paper-abs summary { cursor: pointer; font-size: .9rem; }
-    body.page-research .paper-abs[open] summary { margin-bottom: .5rem; }
+    body.page-research .paper-abs { box-sizing: border-box; border: 1px solid var(--rule); padding: .5rem .8rem; margin: 0 0 1rem; transition: border-color .15s ease; }
+    /* The whole closed box is the button: the summary reaches the border, so the
+       click target is the box's full height instead of one 23px line of text. */
+    body.page-research .paper-abs summary { display: block; list-style: none; cursor: pointer; font-size: .9rem; margin: -.5rem -.8rem; padding: .5rem .8rem; transition: color .15s ease; }
+    body.page-research .paper-abs summary::-webkit-details-marker { display: none; }
+    body.page-research .paper-abs[open] summary { margin-bottom: 0; }
+    /* Hover and keyboard focus answer before the click, like every other button on the site.
+       Hover only on devices that have it, so a tapped box does not stay lit on a phone. */
+    @media (hover: hover) {
+      body.page-research .paper-abs summary:hover { color: var(--accent); }
+      body.page-research .paper-abs:has(> summary:hover) { border-color: var(--accent); }
+    }
+    body.page-research .paper-abs summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* A chevron in place of the browser's triangle. It turns with the slide, not after it:
+       the script marks a closing box with .is-closing until the slide ends. */
+    body.page-research .paper-abs summary::before { content: ""; display: inline-block; width: .38em; height: .38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); margin: 0 .6rem .12em .1rem; transition: transform .26s ease; }
+    body.page-research .paper-abs[open]:not(.is-closing) > summary::before { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: reduce) {
+      body.page-research .paper-abs, body.page-research .paper-abs summary, body.page-research .paper-abs summary::before { transition: none; }
+    }
     body.page-research .paper-abs .row-body { margin: 0; }
     body.page-research .paper-fig { max-width: none; border: 1px solid var(--rule); padding: .35rem; }
     body.page-research .paper-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.1rem; padding: 0; }
@@ -388,6 +405,74 @@
       btn.querySelector(".en").textContent = show ? "Hide details" : "Expand details";
       btn.querySelector(".es").textContent = show ? "Ocultar detalles" : "Expandir detalles";
     }
+
+    // Research page: abstracts slide open and closed instead of snapping.
+    // The box's width and height move together in one short animation, and the
+    // abstract text is held at its open width so its lines do not rewrap mid-slide.
+    // Readers whose system asks for less motion keep the browser's instant toggle.
+    (function () {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var DURATION = 260;
+      var EASING = "cubic-bezier(.2, .7, .3, 1)";
+
+      // Size of the box in a given state, measured without painting it.
+      function sizeWhen(d, open) {
+        var was = d.open;
+        d.open = open;
+        var r = d.getBoundingClientRect();
+        var body = d.querySelector(".row-body");
+        var bodyWidth = open && body ? body.getBoundingClientRect().width : null;
+        d.open = was;
+        return { w: r.width, h: r.height, bodyWidth: bodyWidth };
+      }
+
+      function slide(d, opening) {
+        var body = d.querySelector(".row-body");
+        // Start from wherever the box is now, even halfway through a slide.
+        var from = d.getBoundingClientRect();
+        // Text fades in from nothing when the box starts closed; mid-slide it fades from where it is.
+        var fromOpacity = d._fade && body ? getComputedStyle(body).opacity : (d.open ? "1" : "0");
+        if (d._slide) d._slide.cancel();
+        if (d._fade) d._fade.cancel();
+        d.style.overflow = "";
+        if (body) body.style.width = "";
+
+        var openSize = sizeWhen(d, true);
+        var to = opening ? openSize : sizeWhen(d, false);
+
+        // The text stays in the box for the whole slide and is clipped by it.
+        d.open = true;
+        d.classList.toggle("is-closing", !opening);
+        d.style.overflow = "hidden";
+        if (body && openSize.bodyWidth) body.style.width = openSize.bodyWidth + "px";
+
+        d._opening = opening;
+        d._slide = d.animate(
+          { width: [from.width + "px", to.w + "px"], height: [from.height + "px", to.h + "px"] },
+          { duration: DURATION, easing: EASING }
+        );
+        if (body) {
+          d._fade = body.animate({ opacity: [fromOpacity, opening ? "1" : "0"] }, { duration: DURATION, easing: EASING });
+        }
+        d._slide.onfinish = function () {
+          d.open = opening;
+          d.classList.remove("is-closing");
+          d.style.overflow = "";
+          if (body) body.style.width = "";
+          d._slide = null;
+          d._fade = null;
+        };
+      }
+
+      document.querySelectorAll(".paper-abs").forEach(function (d) {
+        d.querySelector("summary").addEventListener("click", function (e) {
+          if (reduceMotion.matches) return;
+          e.preventDefault();
+          // A second click mid-slide reverses it.
+          slide(d, d._slide ? !d._opening : !d.open);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
