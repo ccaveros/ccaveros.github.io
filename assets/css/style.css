@@ -298,37 +298,9 @@ body.dark-mode .icon-sun { display: inline; }
 .row-label .box { margin-bottom: .35rem; }
 .row-label .box + .box { margin-top: .1rem; }
 
-/* ---------- expandable abstracts ----------
-   Driven by main.js unchanged: it toggles .open on .pub-details and
-   .pub-toggle. The collapse uses grid rows rather than a max-height,
-   because a fixed max-height silently clips the longest abstracts. */
-.pub-header { display: flex; align-items: flex-start; gap: 1rem; cursor: pointer; }
-.pub-header > div { flex: 1; }
-
-/* The only control for opening an abstract, so it is outlined in the
-   secondary ink (7:1), not the rule colour (under 2:1), and a little larger. */
-.pub-toggle {
-  flex: 0 0 auto;
-  width: 24px; height: 24px; padding: 0; margin-top: .1rem;
-  border: 1px solid var(--ink-2); background: none; cursor: pointer;
-  font-family: inherit; font-size: .95rem; line-height: 1; color: var(--ink-2);
-}
-.pub-toggle::after { content: "+"; }
-.pub-toggle.open::after { content: "\2212"; }
-.pub-header:hover .pub-toggle { border-color: var(--accent); color: var(--accent); }
-
-.pub-details {
-  display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows .22s ease, opacity .22s ease;
-  opacity: 0;
-}
-.pub-details > * { overflow: hidden; }
-.pub-details.open { grid-template-rows: 1fr; opacity: 1; padding-top: .7rem; }
-
-@media (prefers-reduced-motion: reduce) {
-  .pub-details { transition: none; }
-}
-
+/* ---------- section show/hide button ----------
+   The research page's Expand details button. The abstract toggles
+   themselves are styled and animated in research.html. */
 .expand-all {
   background: none; border: 1px solid var(--ink-2); cursor: pointer;
   font-family: inherit; font-size: .8rem; color: var(--ink-2);
@@ -442,20 +414,19 @@ body.lang-es .en-block { display: none !important; }
      default to min-width:auto, which lets long titles force overflow. */
   .rows > li, .hero, .spine { min-width: 0; }
   .row-content, .row-title, .row-body, .row-meta, .hero-bio { min-width: 0; overflow-wrap: break-word; }
-  .pub-header { gap: .6rem; }
   .section-head { gap: .6rem; }
   .expand-all { font-size: .875rem; padding: .45rem .7rem; }
-  .pub-toggle { width: 32px; height: 32px; margin-top: 0; }
 
   .block-fill { height: 150px; }
   .footer-inner { flex-direction: column; gap: .6rem; }
 }
 
 /* Research page: dates and status labels sit at the right of each entry.
-   Columns are entry, label, expand button. Below 760px the stacked layout applies. */
+   Columns are entry, label, and a 34px spare column left from the old expand
+   button, kept so the labels stay where they are. Below 760px the stacked
+   layout applies. */
 @media (min-width: 761px) {
   .page-research .rows > li { grid-template-columns: minmax(0, 1fr) 7.5rem 34px; position: relative; }
   .page-research .row-content { grid-column: 1; grid-row: 1; padding-right: 1.25rem; }
   .page-research .row-label { grid-column: 2; grid-row: 1; padding-right: 0; text-align: right; white-space: nowrap; }
-  .page-research .pub-toggle { position: absolute; top: 0; right: 0; }
 }
