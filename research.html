@@ -157,7 +157,10 @@
     body.page-research .paper-fig { margin: 0; max-width: 64ch; }
     body.page-research .paper-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
     body.page-research .paper-fig figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .45rem; }
-    body.page-research .paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.8rem; align-items: start; margin-top: .4rem; }
+    /* Equal columns: with the figure column 1.4 times wider, the abstract ran about
+       56px longer than the figure column on a laptop, which left a gap under the
+       figure. At 1:1 the two columns come out within about 14px of each other. */
+    body.page-research .paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.8rem; align-items: start; margin-top: .4rem; }
     body.page-research .paper-abs { box-sizing: border-box; border: 1px solid var(--rule); padding: .5rem .8rem; margin: 0 0 1rem; transition: border-color .15s ease; }
     /* The whole closed box is the button: the summary reaches the border, so the
        click target is the box's full height instead of one 23px line of text. */
@@ -213,7 +216,10 @@
     body.page-research .paper-side .paper-kw { margin: .9rem 0 .7rem; }
     body.page-research .paper-side .paper-btn { margin-bottom: 0; }
     @media (min-width: 761px) {
-      body.page-research .paper-list .paper-abs { box-sizing: border-box; width: calc((100% - 1.8rem) / 2.4); }
+      /* Closed under-review boxes match the published card's text column, now half the
+         width. Their row carries 1.25rem of right padding, added back here so the two
+         widths come out equal. */
+      body.page-research .paper-list .paper-abs { box-sizing: border-box; width: calc((100% + 1.25rem - 1.8rem) / 2); }
       body.page-research .paper-list .paper-abs[open] { width: 38rem; max-width: 100%; }
     }
     body.page-research .paper-card .paper-grid { margin-top: 1rem; }
