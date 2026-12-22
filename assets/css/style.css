@@ -223,6 +223,10 @@ body.dark-mode .icon-sun { display: inline; }
    accent appears there only on the boxes. Top padding is .1rem so a year
    sits on the baseline of the title beside it; at .25rem it sat 2 to 3px low. */
 .row-label { font-size: .92rem; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: .1rem; padding-right: 1.2rem; }
+/* The project pages' Related work lists carry longer status boxes ("Pre-registered",
+   "Under review") than the 104px column holds, so they touched the titles. That list
+   gets a wider label column; on phones the label sits above the title and needs none. */
+@media (min-width: 761px) { .rows--wide-label > li { grid-template-columns: 8rem 1fr; } }
 /* No vertical rule. With one or two entries per section it read as a stub
    rather than as a column, which is what kept making the page look ruled. */
 .row-content { padding-left: 0; }
