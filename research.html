@@ -229,6 +229,18 @@
       body.page-research #networks-behind-peace .paper-tag { flex: none; }
     }
     @media (max-width: 760px) { body.page-research .paper-grid { grid-template-columns: 1fr; } }
+    /* Desktop: the published card's two columns end level, left-aligned. Whichever
+       column is longer sets the height; an open abstract box stretches down to it, or
+       Topics and the DOI button drop together to the bottom of the figure column, so
+       any spare space sits under the figure and the two stay .9rem apart. */
+    @media (min-width: 761px) {
+      body.page-research .paper-card .paper-grid { align-items: stretch; }
+      body.page-research .paper-card .paper-text { display: flex; flex-direction: column; }
+      body.page-research .paper-card .paper-text .paper-abs[open] { flex-grow: 1; }
+      body.page-research .paper-card .paper-side { display: flex; flex-direction: column; }
+      body.page-research .paper-card .paper-side .paper-kw { margin: auto 0 .9rem; padding-top: .9rem; }
+      body.page-research .paper-card .paper-side .paper-btn { align-self: flex-start; margin-top: 0; }
+    }
     body.page-research .paper-list { list-style: none; margin: 0; padding: 0; }
     body.page-research .paper-list > li { border-top: 1px solid var(--rule); padding: 1.1rem 0; }
     body.page-research .paper-list > li:first-child { border-top: 0; padding-top: .4rem; }
@@ -505,15 +517,19 @@
         if (d._slide) d._slide.cancel();
         if (d._fade) d._fade.cancel();
         d.style.overflow = "";
+        d.style.flexGrow = "";
         if (body) body.style.width = "";
 
         var openSize = sizeWhen(d, true);
         var to = opening ? openSize : sizeWhen(d, false);
 
         // The text stays in the box for the whole slide and is clipped by it.
+        // On the published card an open box stretches to the figure column; that
+        // stretch is held off during the slide so the animated height shows.
         d.open = true;
         d.classList.toggle("is-closing", !opening);
         d.style.overflow = "hidden";
+        d.style.flexGrow = "0";
         if (body && openSize.bodyWidth) body.style.width = openSize.bodyWidth + "px";
 
         d._opening = opening;
@@ -528,6 +544,7 @@
           d.open = opening;
           d.classList.remove("is-closing");
           d.style.overflow = "";
+          d.style.flexGrow = "";
           if (body) body.style.width = "";
           d._slide = null;
           d._fade = null;
