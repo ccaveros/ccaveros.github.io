@@ -158,13 +158,59 @@
     body.page-research .paper-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
     body.page-research .paper-fig figcaption { font-size: .85rem; color: var(--ink-2); margin-top: .45rem; }
     body.page-research .paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.8rem; align-items: start; margin-top: .4rem; }
-    body.page-research .paper-abs { border: 1px solid var(--rule); padding: .5rem .8rem; margin: 0 0 1rem; }
-    body.page-research .paper-abs summary { cursor: pointer; font-size: .9rem; }
-    body.page-research .paper-abs[open] summary { margin-bottom: .5rem; }
+    body.page-research .paper-abs { box-sizing: border-box; border: 1px solid var(--rule); padding: .5rem .8rem; margin: 0 0 1rem; transition: border-color .15s ease; }
+    /* The whole closed box is the button: the summary reaches the border, so the
+       click target is the box's full height instead of one 23px line of text. */
+    body.page-research .paper-abs summary { display: block; list-style: none; cursor: pointer; font-size: .9rem; margin: -.5rem -.8rem; padding: .5rem .8rem; transition: color .15s ease; }
+    body.page-research .paper-abs summary::-webkit-details-marker { display: none; }
+    body.page-research .paper-abs[open] summary { margin-bottom: 0; }
+    /* Hover and keyboard focus answer before the click, like every other button on the site.
+       Hover only on devices that have it, so a tapped box does not stay lit on a phone. */
+    @media (hover: hover) {
+      body.page-research .paper-abs summary:hover { color: var(--accent); }
+      body.page-research .paper-abs:has(> summary:hover) { border-color: var(--accent); }
+    }
+    body.page-research .paper-abs summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* A chevron in place of the browser's triangle. It turns with the slide, not after it:
+       the script marks a closing box with .is-closing until the slide ends. */
+    body.page-research .paper-abs summary::before { content: ""; display: inline-block; width: .38em; height: .38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); margin: 0 .6rem .12em .1rem; transition: transform .26s ease; }
+    body.page-research .paper-abs[open]:not(.is-closing) > summary::before { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: reduce) {
+      body.page-research .paper-abs, body.page-research .paper-abs summary, body.page-research .paper-abs summary::before { transition: none; }
+    }
     body.page-research .paper-abs .row-body { margin: 0; }
     body.page-research .paper-fig { max-width: none; border: 1px solid var(--rule); padding: .35rem; }
-    body.page-research .paper-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.1rem; padding: 0; }
-    body.page-research .paper-chips li { font-size: .8rem; padding: .15rem .55rem; border: 1px solid var(--rule); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--ink-2); }
+    /* Topics are set as a plain labelled line like Keywords, not as boxed chips:
+       boxed and tinted, they looked like buttons and did nothing when clicked.
+       The negative top margin pulls the line up under Keywords as one block. */
+    body.page-research .paper-side .paper-kw.paper-topics { margin-top: -.5rem; }
+    /* The figure opens larger on click. The zoom cursor and an accent border on
+       hover say so before the click; the link still points at the image file, so
+       a new tab or middle click works too. */
+    body.page-research .fig-zoom { display: block; cursor: zoom-in; }
+    body.page-research .fig-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.page-research .paper-fig { transition: border-color .15s ease; }
+    @media (hover: hover) {
+      body.page-research .paper-fig:has(.fig-zoom:hover) { border-color: var(--accent); }
+    }
+    /* Enlarged view: the figure fitted to the window on a dark backdrop. Both fade
+       in and out where the browser supports it, and appear at once elsewhere. */
+    body.page-research .fig-viewer { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 96vh; overflow: visible; }
+    body.page-research .fig-viewer::backdrop { background: rgba(0, 0, 0, .82); }
+    body.page-research .fig-viewer img { display: block; max-width: 96vw; max-height: 86vh; width: auto; height: auto; background: #fff; cursor: zoom-out; }
+    body.page-research .fig-viewer-close { display: block; margin: 0 0 .5rem auto; background: none; border: 1px solid rgba(255, 255, 255, .7); color: #fff; font-family: inherit; font-size: .875rem; padding: .35rem .7rem; cursor: pointer; }
+    body.page-research .fig-viewer-close:hover { border-color: #fff; }
+    body.page-research .fig-viewer-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    body.page-research .fig-viewer, body.page-research .fig-viewer::backdrop { opacity: 0; transition: opacity .2s ease-out, display .2s allow-discrete, overlay .2s allow-discrete; }
+    body.page-research .fig-viewer[open], body.page-research .fig-viewer[open]::backdrop { opacity: 1; }
+    @starting-style {
+      body.page-research .fig-viewer[open], body.page-research .fig-viewer[open]::backdrop { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.page-research .paper-fig, body.page-research .fig-viewer, body.page-research .fig-viewer::backdrop { transition: none; }
+    }
+    /* The page behind does not scroll while the figure is open. */
+    html:has(.fig-viewer[open]) { overflow: hidden; }
     body.page-research .paper-text .paper-abs { margin-bottom: 0; }
     body.page-research .paper-side .paper-kw { margin-top: .9rem; }
     body.page-research .paper-side .paper-btn { margin-bottom: 0; }
@@ -234,14 +280,15 @@
           <p class="eyebrow"><span class="en">Peer-reviewed</span><span class="es">Con revisión de pares</span></p>
           <h2 class="section-title"><span class="en">Publications</span><span class="es">Publicaciones</span></h2>
         </div>
-        <button class="expand-all" onclick="togglePublished(this)" aria-expanded="true"><span class="en">Hide details</span><span class="es">Ocultar detalles</span></button>
+        <button class="expand-all" onclick="togglePublished(this)" aria-expanded="false"><span class="en">Expand details</span><span class="es">Expandir detalles</span></button>
       </div>
 
       <article class="paper-card" id="hrc-fragmentation">
         <p class="row-title">Human Rights Consolidation or Fragmentation? A Network Analysis of Resolution Sponsorship in the UN Human Rights Council</p>
-        <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://jaredfedgerton.net/">Jared F. Edgerton</a> <span class="en">and</span><span class="es">y</span> <a href="http://ginopauselli.com/">Gino Pauselli</a> &middot; <em>Network Science</em> 14: e24 (2026)</p>
+        <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://jaredfedgerton.net/">Jared F. Edgerton</a> <span class="en">and</span><span class="es">y</span> <a href="http://ginopauselli.com/">Gino Pauselli</a> &middot; <a href="https://doi.org/10.1017/nws.2026.10041"><em>Network Science</em> 14: e24 (2026)</a></p>
 
-        <div class="paper-grid">
+        <!-- Hidden on load; the Expand details button above slides it open. -->
+        <div class="paper-grid" hidden>
           <div class="paper-text">
             <details class="paper-abs" open>
               <summary><span class="en">Abstract</span><span class="es">Resumen</span></summary>
@@ -250,12 +297,12 @@
           </div>
           <div class="paper-side">
           <figure class="paper-fig">
-            <img src="assets/images/hrc_sponsorship_heatmap_2015.jpg" alt="Heat maps of sponsorship tie strength between states at the UN Human Rights Council in 2015: all resolutions, Israel-Palestine, and physical integrity" loading="lazy" width="1600" height="1140">
+            <a class="fig-zoom" href="assets/images/hrc_sponsorship_heatmap_2015.jpg"><img src="assets/images/hrc_sponsorship_heatmap_2015.jpg" alt="Heat maps of sponsorship tie strength between states at the UN Human Rights Council in 2015: all resolutions, Israel-Palestine, and physical integrity" loading="lazy" width="1600" height="1140"></a>
             <figcaption><span class="en">UNHRC sponsorship ties in 2015. Left: all resolutions. Right: Israel-Palestine and physical integrity resolutions.</span><span class="es">Vínculos de patrocinio en el CDH de la ONU en 2015. Izquierda: todas las resoluciones. Derecha: resoluciones sobre Israel-Palestina y sobre integridad física.</span></figcaption>
           </figure>
             <p class="paper-kw"><b><span class="en">Keywords</span><span class="es">Palabras clave</span></b>human rights &middot; UN Human Rights Council &middot; fragmentation &middot; sponsorship networks</p>
-            <ul class="paper-chips"><li><span class="en">Human rights</span><span class="es">Derechos humanos</span></li><li><span class="en">International organizations</span><span class="es">Organizaciones internacionales</span></li><li><span class="en">Network analysis</span><span class="es">Análisis de redes</span></li><li><span class="en">Text as data</span><span class="es">Texto como datos</span></li></ul>
-            <a class="paper-btn" href="https://doi.org/10.1017/nws.2026.10041" target="_blank" rel="noopener"><span class="en">Journal article / DOI</span><span class="es">Artículo / DOI</span> &#8599;</a>
+            <p class="paper-kw paper-topics"><b><span class="en">Topics</span><span class="es">Temas</span></b><span class="en">Human rights</span><span class="es">Derechos humanos</span> &middot; <span class="en">International organizations</span><span class="es">Organizaciones internacionales</span> &middot; <span class="en">Network analysis</span><span class="es">Análisis de redes</span> &middot; <span class="en">Text as data</span><span class="es">Texto como datos</span></p>
+            <a class="paper-btn" href="https://doi.org/10.1017/nws.2026.10041"><span class="en">Journal article / DOI</span><span class="es">Artículo / DOI</span> &#8599;</a>
           </div>
         </div>
       </article>
@@ -332,7 +379,7 @@
         <li>
           <span class="row-label">2025</span>
           <div class="row-content">
-            <p class="row-title"><a href="https://www.ripilab.com/blog/whosepeacesudan" target="_blank" rel="noopener">Controlling the Corridors in Sudan: Humanitarian Aid and Emergency Response Rooms</a></p>
+            <p class="row-title"><a href="https://www.ripilab.com/blog/whosepeacesudan">Controlling the Corridors in Sudan: Humanitarian Aid and Emergency Response Rooms</a></p>
             <p class="row-meta"><span class="en">with</span><span class="es">con</span> <a href="https://scholar.google.com/citations?user=4cab2xYAAAAJ&amp;hl=en">Hatem Zayed</a> <span class="en">and</span><span class="es">y</span> <a href="https://www.susannacampbell.com/">Susanna P. Campbell</a> &middot; <em><a href="https://www.ripilab.com/">Research in International Policy Implementation Lab</a></em></p>
           </div>
         </li>
@@ -361,33 +408,166 @@
 
   </main>
 
+  <!-- Enlarged figure view, filled in by the script below when a figure is clicked. -->
+  <dialog class="fig-viewer">
+    <button class="fig-viewer-close" type="button"><span class="en">Close</span><span class="es">Cerrar</span></button>
+    <img alt="">
+  </dialog>
+
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 Cecilia Cavero. Pennsylvania State University.</span>
       <ul class="footer-links">
         <li><a href="assets/Cavero_CV.pdf" target="_blank" rel="noopener">CV</a></li>
         <li><a href="mailto:ccaveros@psu.edu"><span class="en">Email</span><span class="es">Correo</span></a></li>
-        <li><a href="https://scholar.google.com/citations?user=RiSR6ZUAAAAJ&hl=es&oi=ao" target="_blank" rel="noopener">Scholar</a></li>
-        <li><a href="https://orcid.org/0000-0003-3745-6311" target="_blank" rel="noopener">ORCID</a></li>
-        <li><a href="https://github.com/ccaveros" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://bsky.app/profile/ccaveros.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+        <li><a href="https://scholar.google.com/citations?user=RiSR6ZUAAAAJ&hl=es&oi=ao">Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0003-3745-6311">ORCID</a></li>
+        <li><a href="https://github.com/ccaveros">GitHub</a></li>
+        <li><a href="https://bsky.app/profile/ccaveros.bsky.social">Bluesky</a></li>
       </ul>
     </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
   <script>
-    // Research page: show or hide everything under the title of each published paper
+    // Research page: show or hide everything under the title of each published paper.
+    // The details slide shut and open instead of vanishing, so the rest of the page
+    // moves up and down smoothly rather than jumping. The citation line links to the
+    // article, so the paper stays one click away while its details are hidden.
     function togglePublished(btn) {
       var show = btn.getAttribute("aria-expanded") !== "true";
+      var instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.querySelectorAll("#publications .paper-grid").forEach(function (g) {
-        g.hidden = !show;
         if (show) g.querySelectorAll("details").forEach(function (d) { d.open = true; });
+        slideDetails(g, show, instant);
       });
       btn.setAttribute("aria-expanded", show ? "true" : "false");
       btn.querySelector(".en").textContent = show ? "Hide details" : "Expand details";
       btn.querySelector(".es").textContent = show ? "Ocultar detalles" : "Expandir detalles";
     }
+
+    // Slides one paper's details open or shut: height, top margin and opacity move
+    // together. A second click mid-slide reverses from wherever the slide has got to.
+    function slideDetails(g, show, instant) {
+      var now = getComputedStyle(g);
+      var fromHeight = g.hidden ? 0 : g.getBoundingClientRect().height;
+      var fromMargin = g.hidden ? 0 : parseFloat(now.marginTop);
+      var fromOpacity = g.hidden ? 0 : Number(now.opacity);
+      if (g._slide) g._slide.cancel();
+      g.style.overflow = "";
+
+      // Full size, measured with the details in place but before anything paints.
+      g.hidden = false;
+      var fullHeight = g.getBoundingClientRect().height;
+      var fullMargin = parseFloat(getComputedStyle(g).marginTop);
+
+      if (instant) { g.hidden = !show; return; }
+
+      g.style.overflow = "hidden";
+      g._slide = g.animate(
+        {
+          height: [fromHeight + "px", (show ? fullHeight : 0) + "px"],
+          marginTop: [fromMargin + "px", (show ? fullMargin : 0) + "px"],
+          opacity: [fromOpacity, show ? 1 : 0]
+        },
+        { duration: 320, easing: "cubic-bezier(.2, .7, .3, 1)" }
+      );
+      g._slide.onfinish = function () {
+        g.hidden = !show;
+        g.style.overflow = "";
+        g._slide = null;
+      };
+    }
+
+    // Research page: abstracts slide open and closed instead of snapping.
+    // The box's width and height move together in one short animation, and the
+    // abstract text is held at its open width so its lines do not rewrap mid-slide.
+    // Readers whose system asks for less motion keep the browser's instant toggle.
+    (function () {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var DURATION = 260;
+      var EASING = "cubic-bezier(.2, .7, .3, 1)";
+
+      // Size of the box in a given state, measured without painting it.
+      function sizeWhen(d, open) {
+        var was = d.open;
+        d.open = open;
+        var r = d.getBoundingClientRect();
+        var body = d.querySelector(".row-body");
+        var bodyWidth = open && body ? body.getBoundingClientRect().width : null;
+        d.open = was;
+        return { w: r.width, h: r.height, bodyWidth: bodyWidth };
+      }
+
+      function slide(d, opening) {
+        var body = d.querySelector(".row-body");
+        // Start from wherever the box is now, even halfway through a slide.
+        var from = d.getBoundingClientRect();
+        // Text fades in from nothing when the box starts closed; mid-slide it fades from where it is.
+        var fromOpacity = d._fade && body ? getComputedStyle(body).opacity : (d.open ? "1" : "0");
+        if (d._slide) d._slide.cancel();
+        if (d._fade) d._fade.cancel();
+        d.style.overflow = "";
+        if (body) body.style.width = "";
+
+        var openSize = sizeWhen(d, true);
+        var to = opening ? openSize : sizeWhen(d, false);
+
+        // The text stays in the box for the whole slide and is clipped by it.
+        d.open = true;
+        d.classList.toggle("is-closing", !opening);
+        d.style.overflow = "hidden";
+        if (body && openSize.bodyWidth) body.style.width = openSize.bodyWidth + "px";
+
+        d._opening = opening;
+        d._slide = d.animate(
+          { width: [from.width + "px", to.w + "px"], height: [from.height + "px", to.h + "px"] },
+          { duration: DURATION, easing: EASING }
+        );
+        if (body) {
+          d._fade = body.animate({ opacity: [fromOpacity, opening ? "1" : "0"] }, { duration: DURATION, easing: EASING });
+        }
+        d._slide.onfinish = function () {
+          d.open = opening;
+          d.classList.remove("is-closing");
+          d.style.overflow = "";
+          if (body) body.style.width = "";
+          d._slide = null;
+          d._fade = null;
+        };
+      }
+
+      document.querySelectorAll(".paper-abs").forEach(function (d) {
+        d.querySelector("summary").addEventListener("click", function (e) {
+          if (reduceMotion.matches) return;
+          e.preventDefault();
+          // A second click mid-slide reverses it.
+          slide(d, d._slide ? !d._opening : !d.open);
+        });
+      });
+    })();
+
+    // Research page: a figure opens larger on the page instead of doing nothing.
+    // Clicking anywhere, the Close button, or Esc closes it. Modifier clicks and
+    // middle clicks are left alone, so the image can still open in a new tab.
+    (function () {
+      var viewer = document.querySelector(".fig-viewer");
+      if (!viewer || typeof viewer.showModal !== "function") return;
+      var big = viewer.querySelector("img");
+
+      document.querySelectorAll(".fig-zoom").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          var img = link.querySelector("img");
+          big.src = link.href;
+          big.alt = img ? img.alt : "";
+          viewer.showModal();
+        });
+      });
+
+      viewer.addEventListener("click", function () { viewer.close(); });
+    })();
   </script>
 </body>
 </html>
