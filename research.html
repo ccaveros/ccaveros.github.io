@@ -144,6 +144,8 @@
   <!-- Research-page-only styles for the restructured paper layout (v2). Scoped under body.page-research so no other page changes. -->
   <style>
     body.page-research .eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 .25rem; }
+    /* Nothing a reader needs falls under 14px on a phone. */
+    @media (max-width: 760px) { body.page-research .eyebrow { font-size: .875rem; } }
     body.page-research .paper-card { border-top: 1px solid var(--rule); padding: 1.6rem 0 1.8rem; }
     body.page-research .paper-card:first-of-type { border-top: 0; padding-top: .6rem; }
     body.page-research .paper-card .row-title { font-size: 1.3rem; margin-bottom: .35rem; }
@@ -578,6 +580,9 @@
       document.querySelectorAll(".fig-zoom").forEach(function (link) {
         link.addEventListener("click", function (e) {
           if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          // On a phone the enlarged view is no bigger than the page, so the link opens
+          // the image file itself, where the reader can pinch to zoom.
+          if (window.matchMedia("(max-width: 760px)").matches) return;
           e.preventDefault();
           var img = link.querySelector("img");
           big.src = link.href;
