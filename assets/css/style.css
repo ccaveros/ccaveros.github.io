@@ -366,6 +366,11 @@ body.lang-es .en-block { display: none !important; }
   .nav-inner::after { content: ""; flex-basis: 100%; order: 2; }
   /* Thumb-sized targets without moving the glyphs: padding out, margin back. */
   .lang-toggle, .dark-mode-toggle { padding: .6rem; margin: -.6rem; }
+  /* Page, rail and footer links get the same treatment: the tap area grows from
+     about 17px to about 27px tall and to at least 24px wide, while the text stays
+     put. Vertical padding on an inline link does not move the line; the side
+     margins give back the side padding. */
+  .nav-links a, .rail a, .footer-links a { padding: .3rem .2rem; margin: 0 -.2rem; }
 
   /* The rail is the last thing in the hero's markup, so on a phone the
      portrait landed 1.48 screens down, under all three bio paragraphs and
@@ -396,7 +401,7 @@ body.lang-es .en-block { display: none !important; }
   .rail ul { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: .55rem 1rem; }
   .rail li { margin-bottom: 0; }
   /* Nothing a reader needs falls under 14px on a phone. */
-  .rail-cap, .footer-inner { font-size: .875rem; }
+  .rail-cap, .footer-inner, .box { font-size: .875rem; }
 
   .hero-name { font-size: 2.1rem; }
   /* Under the 2.1rem name, the desktop 2rem headings would nearly match it. */
