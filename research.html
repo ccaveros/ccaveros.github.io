@@ -180,10 +180,6 @@
     }
     body.page-research .paper-abs .row-body { margin: 0; }
     body.page-research .paper-fig { max-width: none; border: 1px solid var(--rule); padding: .35rem; }
-    /* Topics are set as a plain labelled line like Keywords, not as boxed chips:
-       boxed and tinted, they looked like buttons and did nothing when clicked.
-       The negative top margin pulls the line up under Keywords as one block. */
-    body.page-research .paper-side .paper-kw.paper-topics { margin-top: -.5rem; }
     /* The figure opens larger on click. The zoom cursor and an accent border on
        hover say so before the click; the link still points at the image file, so
        a new tab or middle click works too. */
@@ -212,7 +208,9 @@
     /* The page behind does not scroll while the figure is open. */
     html:has(.fig-viewer[open]) { overflow: hidden; }
     body.page-research .paper-text .paper-abs { margin-bottom: 0; }
-    body.page-research .paper-side .paper-kw { margin-top: .9rem; }
+    /* Even spacing down the side column: figure, Topics and DOI button sit .9rem apart
+       (.7rem here plus the button's own .2rem top margin). */
+    body.page-research .paper-side .paper-kw { margin: .9rem 0 .7rem; }
     body.page-research .paper-side .paper-btn { margin-bottom: 0; }
     @media (min-width: 761px) {
       body.page-research .paper-list .paper-abs { box-sizing: border-box; width: calc((100% - 1.8rem) / 2.4); }
@@ -300,8 +298,7 @@
             <a class="fig-zoom" href="assets/images/hrc_sponsorship_heatmap_2015.jpg"><img src="assets/images/hrc_sponsorship_heatmap_2015.jpg" alt="Heat maps of sponsorship tie strength between states at the UN Human Rights Council in 2015: all resolutions, Israel-Palestine, and physical integrity" loading="lazy" width="1600" height="1140"></a>
             <figcaption><span class="en">UNHRC sponsorship ties in 2015. Left: all resolutions. Right: Israel-Palestine and physical integrity resolutions.</span><span class="es">Vínculos de patrocinio en el CDH de la ONU en 2015. Izquierda: todas las resoluciones. Derecha: resoluciones sobre Israel-Palestina y sobre integridad física.</span></figcaption>
           </figure>
-            <p class="paper-kw"><b><span class="en">Keywords</span><span class="es">Palabras clave</span></b>human rights &middot; UN Human Rights Council &middot; fragmentation &middot; sponsorship networks</p>
-            <p class="paper-kw paper-topics"><b><span class="en">Topics</span><span class="es">Temas</span></b><span class="en">Human rights</span><span class="es">Derechos humanos</span> &middot; <span class="en">International organizations</span><span class="es">Organizaciones internacionales</span> &middot; <span class="en">Network analysis</span><span class="es">Análisis de redes</span> &middot; <span class="en">Text as data</span><span class="es">Texto como datos</span></p>
+            <p class="paper-kw"><b><span class="en">Topics</span><span class="es">Temas</span></b>human rights &middot; UN Human Rights Council &middot; fragmentation &middot; sponsorship networks</p>
             <a class="paper-btn" href="https://doi.org/10.1017/nws.2026.10041"><span class="en">Journal article / DOI</span><span class="es">Artículo / DOI</span> &#8599;</a>
           </div>
         </div>
