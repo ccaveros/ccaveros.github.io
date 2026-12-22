@@ -223,6 +223,10 @@ body.dark-mode .icon-sun { display: inline; }
    accent appears there only on the boxes. Top padding is .1rem so a year
    sits on the baseline of the title beside it; at .25rem it sat 2 to 3px low. */
 .row-label { font-size: .92rem; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: .1rem; padding-right: 1.2rem; }
+/* The project pages' Related work lists carry longer status boxes ("Pre-registered",
+   "Under review") than the 104px column holds, so they touched the titles. That list
+   gets a wider label column; on phones the label sits above the title and needs none. */
+@media (min-width: 761px) { .rows--wide-label > li { grid-template-columns: 8rem 1fr; } }
 /* No vertical rule. With one or two entries per section it read as a stub
    rather than as a column, which is what kept making the page look ruled. */
 .row-content { padding-left: 0; }
@@ -371,6 +375,11 @@ body.lang-es .en-block { display: none !important; }
      put. Vertical padding on an inline link does not move the line; the side
      margins give back the side padding. */
   .nav-links a, .rail a, .footer-links a { padding: .3rem .2rem; margin: 0 -.2rem; }
+  /* The six footer links ran past the column on phones, and in Spanish ("Correo"
+     for "Email") past the screen edge, so the page scrolled sideways. A smaller gap
+     fits them on one line at 375px in both languages; on narrower screens the row
+     wraps instead of overflowing. */
+  .footer-links { flex-wrap: wrap; column-gap: .75rem; row-gap: .2rem; }
 
   /* The rail is the last thing in the hero's markup, so on a phone the
      portrait landed 1.48 screens down, under all three bio paragraphs and
