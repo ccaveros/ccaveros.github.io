@@ -342,6 +342,19 @@ body.dark-mode .icon-sun { display: inline; }
 .footer-links a { color: var(--ink-2); text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
 
+/* ---------- hidden headings ----------
+   Read by screen readers and kept out of sight. Research, Teaching and Awards
+   open with a section heading rather than a page title, so each carries a
+   hidden top-level heading with the page name. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+/* A hidden heading placed first in the page must not push the first section
+   down: the section keeps the zero top margin it had as the first child. */
+.container > .visually-hidden:first-child + * { margin-top: 0; }
+
 /* ---------- translation, unchanged mechanism ---------- */
 .es { display: none !important; }
 body.lang-es .es { display: inline !important; }
@@ -363,11 +376,17 @@ body.lang-es .en-block { display: none !important; }
      toggles (the last two items on every page) can be ordered beside the
      name; the empty ::after forces the line break before the links. */
   .nav-inner { padding: 1rem 0 .6rem; column-gap: .8rem; row-gap: .45rem; align-items: baseline; justify-content: flex-start; }
-  .nav-links { display: contents; font-size: .86rem; }
+  .nav-links { display: contents; font-size: .875rem; }
   .nav-name { order: 0; margin-right: auto; }
   .nav-links li { order: 3; }
   .nav-links li:nth-last-child(-n+2) { order: 1; }
   .nav-inner::after { content: ""; flex-basis: 100%; order: 2; }
+  /* The five page links do not fit one line on most phones (in Spanish on none),
+     and wrapping left "Awards" alone on the second line. They now break after the
+     third link on purpose, three over two, in both languages; ::before is the
+     second line break. The links are 14px, the phone floor for readable text. */
+  .nav-inner::before { content: ""; flex-basis: 100%; order: 4; }
+  .nav-links li:nth-child(4), .nav-links li:nth-child(5) { order: 5; }
   /* Thumb-sized targets without moving the glyphs: padding out, margin back. */
   .lang-toggle, .dark-mode-toggle { padding: .6rem; margin: -.6rem; }
   /* Page, rail and footer links get the same treatment: the tap area grows from
